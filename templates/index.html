@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FBDown - Premium Facebook Video Downloader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-glow"></div>
+    
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="brand">
+                <i class="fa-brands fa-facebook"></i>
+                <span>FB Downloader Pro</span>
+            </div>
+            <button id="theme-toggle" class="theme-btn" aria-label="Toggle Dark Mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header>
+            <h1>Download Facebook Videos</h1>
+            <p class="tagline">Simply paste your link below to download videos in HD quality instantly.</p>
+        </header>
+
+        <div class="input-wrapper">
+            <div class="input-group" id="public-input-group">
+                <input type="text" id="videoUrl" placeholder="Paste Facebook video link here..." autocomplete="off">
+                <button id="clearBtn" class="clear-btn hidden" aria-label="Clear input">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div class="input-group hidden" id="private-input-group">
+                <textarea id="sourceCode" placeholder="Paste video page source code here (Ctrl+U to view source)..." rows="1"></textarea>
+            </div>
+
+            <div class="mode-toggle">
+                <button id="modeToggleBtn" class="text-btn">
+                    <i class="fa-solid fa-user-secret"></i> Download Private Video
+                </button>
+            </div>
+
+            <button id="getBtn">
+                <span class="btn-text">Get Video</span>
+                <span class="loader"></span>
+            </button>
+        </div>
+        <div id="error-msg" class="error-msg"></div>
+
+        <div id="result" class="result-card hidden">
+            <div class="thumbnail-container">
+                <img id="thumb" src="" alt="Video Thumbnail">
+                <div class="play-icon"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="info">
+                <h3 id="videoTitle">Video Title</h3>
+                <div class="meta">
+                    <span id="videoDuration"><i class="far fa-clock"></i> 0:00</span>
+                    <span id="videoUploader"><i class="far fa-user"></i> Unknown</span>
+                </div>
+                <a id="downloadBtn" href="#" class="download-btn" target="_blank">
+                    <i class="fas fa-download"></i> Download Video
+                </a>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 FBDown. Designed for simplicity.</p>
+        </footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
